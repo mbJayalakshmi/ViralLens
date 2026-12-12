@@ -1,4 +1,8 @@
-# ViralLens — Chat With Your Documents
+<<<<<<< HEAD
+Your local README content
+=======
+GitHub README content
+>>>>>>> ...# ViralLens — Chat With Your Documents
 
 A private PDF workspace with document upload, version replacement, searchable text, grounded answers, page citations, and saved conversations.
 
@@ -45,3 +49,7 @@ The ZIP does not deploy automatically, migrate live services, or guarantee compa
 ## Honest provenance
 
 This project was developed with AI assistance. It is not represented as fully human-authored. Understand and review it before submission, and follow the assessment's disclosure requirements. It uses TanStack Start rather than the assessment's requested Next.js/Express stack; that mismatch remains unless the reviewer accepts the alternative.
+=======
+# ViralLens
+AI-powered document chat application that lets users upload PDFs, ask questions, and receive accurate, document-grounded answers with page-level citations. Built with Next.js, Node.js, TypeScript, PostgreSQL,
+>>>>>>> 39e511a93019b953deba5ec9c9d17e60a40a8e10
