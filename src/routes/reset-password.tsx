@@ -1,0 +1,11 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { supabase } from '@/integrations/supabase/client';
+import { Brand } from '@/components/brand';
+export const Route = createFileRoute('/reset-password')({ head: () => ({ meta: [{ title: 'Reset your password – ViralLens' }, { name: 'description', content: 'Securely reset your ViralLens account password.' }, { property: 'og:title', content: 'Reset your ViralLens password' }, { property: 'og:description', content: 'Restore secure access to your private documents.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] }), component: Reset });
+function Reset() {
+  const [valid, setValid] = useState(false), [password, setPassword] = useState(''), [feedback, setFeedback] = useState(''), [busy, setBusy] = useState(false);
+  useEffect(() => { const recovery = new URLSearchParams(window.location.hash.slice(1)).get('type') === 'recovery'; if (recovery) setValid(true); const { data } = supabase.auth.onAuthStateChange(event => { if (event === 'PASSWORD_RECOVERY') setValid(true); }); return () => data.subscription.unsubscribe(); }, []);
+  return <main className="auth-form-side min-h-screen"><form className="auth-form" onSubmit={async e => { e.preventDefault(); if (!valid) return; setBusy(true); const { error } = await supabase.auth.updateUser({ password }); setFeedback(error ? error.message : 'Password updated. You can now sign in.'); setBusy(false); }}><Brand/><h1 className="mt-8">Set a new password</h1><p className="auth-subtitle">{valid ? 'Choose a secure password for your account.' : 'Open the password-reset link from your email to continue.'}</p>{feedback && <div className="auth-feedback" role="status">{feedback}</div>}{valid && <><label className="auth-field">New password<input type="password" autoComplete="new-password" required minLength={8} value={password} onChange={e => setPassword(e.target.value)}/></label><Button className="auth-submit" disabled={busy} type="submit">Update password</Button></>}<Link className="auth-back" to="/auth">Back to sign in</Link></form></main>;
+}
